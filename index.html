@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flexodio - Speech to Text</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="fixed-header">
+            <h1>Flexodio</h1>
+            <p>Where Words Become Letters</p>
+        </header>
+        
+        <!-- Mode Selector -->
+        <div class="mode-selector">
+            <button class="mode-btn active" data-mode="realtime">
+                <i class="fas fa-microphone"></i> Real-time
+            </button>
+            <button class="mode-btn" data-mode="upload">
+                <i class="fas fa-upload"></i> Upload File
+            </button>
+        </div>
+        
+        <div class="chat-container">
+            <!-- Messages will be added here dynamically -->
+        </div>
+        
+        <!-- Real-time Input Area -->
+        <div class="input-area fixed-input" id="realtime-input">
+            <div class="recording-indicator" id="recording-indicator">
+                <div class="pulse"></div>
+                <span>Listening...</span>
+            </div>
+            <div class="controls">
+                <select id="language-select">
+                    <option value="en-US">English (US)</option>
+                    <option value="en-GB">English (UK)</option>
+                    <option value="es-ES">Spanish</option>
+                    <option value="fr-FR">French</option>
+                    <option value="de-DE">German</option>
+                </select>
+                <div class="button-group">
+                    <button id="start-btn">
+                        <i class="fas fa-microphone"></i> Start
+                    </button>
+                    <button id="stop-btn" disabled>
+                        <i class="fas fa-stop"></i> Stop
+                    </button>
+                    <button id="clear-btn">
+                        <i class="fas fa-trash"></i> Clear
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- File Upload Area -->
+        <div class="input-area fixed-input" id="upload-input" style="display: none;">
+            <div class="upload-section">
+                <input type="file" id="audio-file" accept="audio/*" style="display: none;">
+                <button id="browse-btn" class="browse-btn">
+                    <i class="fas fa-folder-open"></i> Browse Audio File
+                </button>
+                <span id="file-name" class="file-name">No file selected</span>
+                <button id="transcribe-btn" class="transcribe-btn" disabled>
+                    <i class="fas fa-wave-square"></i> Transcribe File
+                </button>
+            </div>
+            <div class="upload-controls">
+                <div class="button-group">
+                    <button id="upload-clear-btn">
+                        <i class="fas fa-times"></i> Clear
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
